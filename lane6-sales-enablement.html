@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lane6 | Sales Enablement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #111314;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.stage {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  transform-origin: center center;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  width: 1280px;
+  height: 720px;
+  padding: 52px 72px 60px;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  animation: s-in 0.22s ease both;
+}
+
+@keyframes s-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: #00D4C8;
+  z-index: 100;
+  transition: width 0.22s ease;
+}
+
+/* Typography */
+.h-xl { font-size: 62px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; color: #0E1112; }
+.h-lg { font-size: 46px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: #0E1112; }
+.h-md { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; color: #0E1112; }
+.h-sm { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #0E1112; }
+.eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #00D4C8; margin-bottom: 12px; }
+.sub { font-size: 18px; font-weight: 400; color: #6B7280; line-height: 1.6; margin-top: 12px; }
+.body-copy { font-size: 15px; color: #0E1112; line-height: 1.75; }
+.card-title { font-size: 14px; font-weight: 700; color: #0E1112; }
+.card-body { font-size: 13px; color: #6B7280; line-height: 1.65; }
+.card-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #00D4C8; }
+
+/* Cards */
+.card { background: #F6F8F9; border-radius: 12px; padding: 26px 28px; }
+
+/* Grid */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* Split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+
+/* Margin utilities */
+.mt-8  { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.mt-24 { margin-top: 24px; }
+.mt-28 { margin-top: 28px; }
+.mt-32 { margin-top: 32px; }
+.mt-36 { margin-top: 36px; }
+.mt-40 { margin-top: 40px; }
+
+/* Statement rows */
+.stmt-row { display: flex; gap: 14px; margin-bottom: 16px; }
+.stmt-dot { width: 8px; height: 8px; border-radius: 50%; background: #00D4C8; flex-shrink: 0; margin-top: 7px; }
+.stmt-text { font-size: 16px; color: #0E1112; line-height: 1.6; }
+.stmt-text.muted { color: #6B7280; }
+
+/* Flow diagram */
+.flow { display: flex; align-items: flex-start; gap: 0; width: 100%; }
+.flow-step { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.flow-num {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid #00D4C8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: #00D4C8;
+  flex-shrink: 0;
+}
+.flow-label { font-size: 13px; font-weight: 700; color: #0E1112; margin-top: 10px; text-align: center; }
+.flow-desc  { font-size: 11px; color: #6B7280; line-height: 1.5; margin-top: 4px; text-align: center; max-width: 120px; }
+.flow-arrow {
+  flex-shrink: 0;
+  color: #E5E9EB;
+  font-size: 20px;
+  font-weight: 300;
+  margin-top: 13px;
+  padding: 0 4px;
+}
+
+/* Numbered list */
+.num-list { list-style: none; }
+.num-list li { display: flex; gap: 18px; margin-bottom: 18px; }
+.num-list .num { font-size: 13px; font-weight: 700; color: #00D4C8; flex-shrink: 0; width: 20px; padding-top: 1px; }
+.num-list .num-title { font-size: 14px; font-weight: 700; color: #0E1112; margin-bottom: 3px; }
+.num-list .num-body { font-size: 13px; color: #6B7280; line-height: 1.6; }
+
+/* Cover layout */
+.cover-lockup { display: flex; flex-direction: column; justify-content: center; height: 100%; max-width: 680px; }
+
+/* Footer */
+.s-foot {
+  position: absolute;
+  bottom: 22px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.s-foot-num { font-size: 11px; color: #6B7280; font-weight: 500; }
+
+/* Stacked cards column */
+.col-stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* Nav buttons */
+.nav-btns {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 200;
+}
+.nav-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(14,17,18,0.72);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  transition: background 0.15s;
+  backdrop-filter: blur(4px);
+}
+.nav-btn:hover { background: rgba(14,17,18,0.92); }
+
+/* Sell line label */
+.sell-label {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00A89E;
+}
+.sell-line {
+  font-size: 12px;
+  color: #6B7280;
+  line-height: 1.55;
+  margin-top: 3px;
+}
+
+/* Print */
+@media print {
+  body { background: white; overflow: visible; }
+  .stage-wrap { display: block; }
+  .stage { transform: none !important; width: 100%; position: static; box-shadow: none; }
+  .slide { position: relative; opacity: 1 !important; pointer-events: all; width: 100%; height: 100vh; page-break-after: always; animation: none !important; }
+  .nav-btns { display: none; }
+  .progress-bar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Slide 1: Cover -->
+    <div class="slide active" id="s1">
+      <div class="cover-lockup">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none"><rect width="72" height="72" rx="16" fill="#0E1112"/><text x="36" y="53" text-anchor="middle" fill="#00D4C8" font-family="Inter,system-ui,sans-serif" font-weight="900" font-size="44">6</text></svg>
+        <div class="mt-32"></div>
+        <div class="eyebrow">Sales Enablement</div>
+        <div class="h-lg">What we sell. How we sell it. What good looks like.</div>
+        <div class="sub">Lane6 &mdash; lane6.ai</div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 2: What You Are Selling -->
+    <div class="slide" id="s2">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;">
+        <div class="eyebrow">The One-Sentence Version</div>
+        <div class="h-lg" style="max-width: 900px; margin-top: 12px;">Lane6 builds and operates the revenue backend so the client does not have to build it, staff it, or babysit it.</div>
+        <div class="sub mt-16">That is the sentence. Everything else is proof.</div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 3: Who We Sell To -->
+    <div class="slide" id="s3">
+      <div class="eyebrow">Ideal Client Profile</div>
+      <div class="h-md">RIAs and wealth advisors, 50M to 500M AUM. Mid-market business owners.</div>
+      <div class="split mt-28" style="flex:1; align-content:start;">
+        <div>
+          <div class="h-sm">Good fit</div>
+          <div class="mt-16"></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">RIA or wealth advisory firm with 50M to 500M in AUM and a sales motion that depends on lead generation.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">Mid-market business owner with a pipeline, a sales team, and manual ops everywhere in between.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">Operators who are ready to invest in a backend and want someone else to run it.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">Firms actively trying to grow but bottlenecked by ops, not by market demand.</div></div>
+        </div>
+        <div>
+          <div class="h-sm">Poor fit</div>
+          <div class="mt-16"></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text muted">Firms that want to own and operate their own tech stack internally.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text muted">Early-stage companies with no defined sales motion yet.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text muted">Clients looking for a one-time project with no ongoing relationship.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text muted">Businesses unwilling to commit to a recurring engagement.</div></div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 4: The Buyer's Real Pain -->
+    <div class="slide" id="s4">
+      <div class="eyebrow">What They Are Actually Experiencing</div>
+      <div class="h-lg">They are not behind because they lack effort. They lack infrastructure.</div>
+      <div class="mt-28"></div>
+      <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">Leads enter the top of funnel and disappear. No one knows where they went or why.</div></div>
+      <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">Follow-up is manual, inconsistent, and dependent on whoever remembered to do it.</div></div>
+      <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">Nobody inside the firm owns the revenue backend end to end. It lives across tools, inboxes, and shared docs.</div></div>
+      <div class="mt-24" style="flex:1; align-content:start;">
+        <div class="card" style="max-width: 900px;">
+          <div class="card-tag">The Insight</div>
+          <div class="card-body mt-8">They usually frame this as a staffing problem or a tool problem. It is an operations problem. Lane6 is the answer to that exact problem.</div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 5: Services Block 1 -->
+    <div class="slide" id="s5">
+      <div class="eyebrow">Services Block 1</div>
+      <div class="h-md">Lead capture, sourcing, and CRM infrastructure.</div>
+      <div class="g3 mt-24" style="flex:1; align-content:start;">
+        <div class="card">
+          <div class="card-tag">Service</div>
+          <div class="card-title mt-8">Lead Capture Systems</div>
+          <div class="card-body mt-8">Website design, custom HTML lead gen tools, cold outreach sequences. The machine that fills the top of funnel.</div>
+          <div class="sell-label">Line to use</div>
+          <div class="sell-line">You stop relying on referrals. Qualified leads come in on a system.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Service</div>
+          <div class="card-title mt-8">Lead Sourcing Infrastructure</div>
+          <div class="card-body mt-8">SEC IAPD scraping for RIAs, LinkedIn outbound. We know where your buyers are and we build the infrastructure to reach them at scale.</div>
+          <div class="sell-label">Line to use</div>
+          <div class="sell-line">You have a repeatable prospecting machine, not a list.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Service</div>
+          <div class="card-title mt-8">CRM Setup and Configuration</div>
+          <div class="card-body mt-8">Full GoHighLevel deployment, configured to your exact sales motion. Every lead tracked, every stage defined.</div>
+          <div class="sell-label">Line to use</div>
+          <div class="sell-line">You have one system of truth. Nothing falls through.</div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 6: Services Block 2 -->
+    <div class="slide" id="s6">
+      <div class="eyebrow">Services Block 2</div>
+      <div class="h-md">Automation and pipeline management.</div>
+      <div class="g3 mt-24" style="flex:1; align-content:start;">
+        <div class="card">
+          <div class="card-tag">Service</div>
+          <div class="card-title mt-8">Workflow and Nurture Automation</div>
+          <div class="card-body mt-8">Lead nurture sequences, follow-up triggers, and onboarding workflows that run without a rep doing it manually.</div>
+          <div class="sell-label">Line to use</div>
+          <div class="sell-line">Your leads get touched on time, every time, without adding headcount.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Service</div>
+          <div class="card-title mt-8">Client Onboarding Automation</div>
+          <div class="card-body mt-8">Automated post-close onboarding sequences that deliver a premium client experience without a team behind it.</div>
+          <div class="sell-label">Line to use</div>
+          <div class="sell-line">Your clients feel taken care of the moment they sign.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Service</div>
+          <div class="card-title mt-8">Pipeline Management and Sales Infrastructure</div>
+          <div class="card-body mt-8">Pipeline structure, demo workflows, and stage ownership so deals move instead of sitting.</div>
+          <div class="sell-label">Line to use</div>
+          <div class="sell-line">Your pipeline has momentum because the system creates it.</div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 7: Services Block 3 -->
+    <div class="slide" id="s7">
+      <div class="eyebrow">Services Block 3</div>
+      <div class="h-md">Ongoing operation. The part that makes everything else stick.</div>
+      <div class="split mt-24" style="flex:1; align-content:start;">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+          <div class="card-tag">Service</div>
+          <div class="card-title mt-8">Ongoing System Operation and Optimization</div>
+          <div class="card-body mt-8">Lane6 does not deliver the backend and leave. We operate it. We watch the metrics, run the optimization cycles, update sequences, tune the pipeline, and expand the system as the business grows. The engagement is ongoing by design.</div>
+        </div>
+        <div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">This is where the recurring revenue lives. Sell the operation, not just the build.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">This is what separates Lane6 from every agency the client has ever hired.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">The client gets leverage they could not hire for. We become infrastructure they cannot easily remove.</div></div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 8: How We Actually Deliver -->
+    <div class="slide" id="s8">
+      <div class="eyebrow">Delivery</div>
+      <div class="h-md">GoHighLevel is the infrastructure. Lane6 is the operator.</div>
+      <div class="split mt-28" style="flex:1; align-content:start;">
+        <div>
+          <div class="h-sm">What we use</div>
+          <div class="mt-16"></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">GoHighLevel is the core platform: CRM, automations, pipelines, sequences, and integrations all live here.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">We build on top of it, configure it to the client's exact use case, and operate it on their behalf.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">The client never needs to become a GHL expert. That is our job.</div></div>
+        </div>
+        <div>
+          <div class="card" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+            <div class="card-tag">What to say to clients</div>
+            <div class="card-title mt-8">Do not oversell the tech</div>
+            <div class="card-body mt-8">Clients do not need to know the tool name in detail. Sell the outcome and the operated backend. If they ask what we use, say it runs on the same infrastructure that enterprise revenue teams use, configured and operated by us. That is accurate and does not get you into a technical rabbit hole.</div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 9: How to Position Lane6 -->
+    <div class="slide" id="s9">
+      <div class="eyebrow">Positioning</div>
+      <div class="h-md">We are the operator. Not a tool. Not a reseller.</div>
+      <div class="g3 mt-28" style="flex:1; align-content:start;">
+        <div class="card">
+          <div class="card-tag">What we are not</div>
+          <div class="card-title mt-8">Not a SaaS tool</div>
+          <div class="card-body mt-8">We do not sell software licenses. Clients do not log in and figure it out themselves.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">What we are not</div>
+          <div class="card-title mt-8">Not a build agency</div>
+          <div class="card-body mt-8">We do not take a brief, build something, hand it off, and bill the project. Lane6 stays in the engagement.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">What we are</div>
+          <div class="card-title mt-8">The operator layer</div>
+          <div class="card-body mt-8">We build the backend, run it, and own the outcomes with the client. Sell the off-loaded operational burden and the fact that a professional operator now owns this part of their business.</div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 10: The Sales Process -->
+    <div class="slide" id="s10">
+      <div class="eyebrow">Sales Process</div>
+      <div class="h-md">Five stages. One goal per stage.</div>
+      <div class="mt-24" style="flex:1;">
+        <ul class="num-list">
+          <li>
+            <div class="num">01</div>
+            <div>
+              <div class="num-title">Lead</div>
+              <div class="num-body">Identify the right ICP firm. Confirm size, sales motion, and operational pain. Do not qualify just on revenue.</div>
+            </div>
+          </li>
+          <li>
+            <div class="num">02</div>
+            <div>
+              <div class="num-title">Discovery</div>
+              <div class="num-body">Understand how their current backend works. Where leads come from, how they follow up, how they onboard. Let the pain surface on its own.</div>
+            </div>
+          </li>
+          <li>
+            <div class="num">03</div>
+            <div>
+              <div class="num-title">Demo</div>
+              <div class="num-body">Show the system working. Not a slide deck. A live look at what their backend would look like operated by Lane6.</div>
+            </div>
+          </li>
+          <li>
+            <div class="num">04</div>
+            <div>
+              <div class="num-title">Proposal</div>
+              <div class="num-body">Scope the engagement under MSA and SOW. Be specific. Define what is in Phase 1 and what comes next.</div>
+            </div>
+          </li>
+          <li>
+            <div class="num">05</div>
+            <div>
+              <div class="num-title">Close</div>
+              <div class="num-body">Close on the recurring relationship, not just the build. The goal is an operator engagement, not a project.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 11: Objection Handling -->
+    <div class="slide" id="s11">
+      <div class="eyebrow">Objections</div>
+      <div class="h-md">Confident, consultative, unhurried.</div>
+      <div class="g2 mt-24" style="flex:1; align-content:start;">
+        <div class="card">
+          <div class="card-tag">Objection</div>
+          <div class="card-title mt-8">We already have someone handling this.</div>
+          <div class="card-body mt-8">Most of our best clients did too. The question is whether that person is an operator with a full system or someone doing their best with disconnected tools. What does their backend actually look like end to end?</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Objection</div>
+          <div class="card-title mt-8">We can build this ourselves.</div>
+          <div class="card-body mt-8">Absolutely, and some firms do. The question is whether it is a good use of your team's time to build and run a revenue backend, or whether you would rather have that capacity focused on clients and growth. We do this full time. You do not have to.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Objection</div>
+          <div class="card-title mt-8">Why not just use GoHighLevel directly?</div>
+          <div class="card-body mt-8">You can. Lane6 runs on GoHighLevel. The difference is we build it for your exact motion, configure every workflow, and operate it on an ongoing basis. Buying the tool and running it yourself is like buying a commercial kitchen and cooking your own food. We are the kitchen staff.</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Objection</div>
+          <div class="card-title mt-8">It is too expensive.</div>
+          <div class="card-body mt-8">Compared to what? A hire with benefits, turnover risk, and a six-month ramp? A disjointed stack that still leaks revenue? What we charge is the cost of having this part of your business actually work. Let us look at what you are spending now and what it is producing.</div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 12: What Good Looks Like -->
+    <div class="slide" id="s12">
+      <div class="eyebrow">Standards</div>
+      <div class="h-md">What we hold ourselves and each other to.</div>
+      <div class="split mt-28" style="flex:1; align-content:start;">
+        <div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">You know the client's revenue motion in detail before the first proposal goes out.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">You position Lane6 as the operator, not a vendor. Every call reinforces that frame.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">You close on the ongoing relationship. A project close is a miss.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">You do not overpromise on timelines or capabilities. Confident and accurate beats eager and imprecise.</div></div>
+        </div>
+        <div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">You bring problems to the team before they reach the client as surprises.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">You use Lane6's own systems to prospect and operate your outreach. We eat our own cooking.</div></div>
+          <div class="stmt-row"><div class="stmt-dot"></div><div class="stmt-text">You show up prepared. The client is paying for expertise. Act like it.</div></div>
+        </div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+    <!-- Slide 13: Internal Close -->
+    <div class="slide" id="s13">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+        <div class="eyebrow">Lane6 Sales</div>
+        <div class="h-xl mt-12">Own the backend. Win the relationship.</div>
+        <div class="sub mt-16">That is the job. Go build it.</div>
+      </div>
+      <div class="s-foot"></div>
+    </div>
+
+  </div><!-- end stage -->
+</div><!-- end stage-wrap -->
+
+<div class="nav-btns">
+  <button class="nav-btn" id="btn-prev" title="Previous">&#8592;</button>
+  <button class="nav-btn" id="btn-next" title="Next">&#8594;</button>
+</div>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const stage = document.getElementById('stage');
+  const progress = document.getElementById('progress');
+
+  // Footer injection
+  const smallLogo = '<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="5" fill="#0E1112"/><text x="11" y="16" text-anchor="middle" fill="#00D4C8" font-family="Inter,system-ui,sans-serif" font-weight="900" font-size="13">6</text></svg>';
+  slides.forEach(function(sl, i) {
+    var foot = sl.querySelector('.s-foot');
+    if (!foot) return;
+    foot.innerHTML = smallLogo + '<span class="s-foot-num">' + (i + 1) + ' / ' + total + '</span>';
+  });
+
+  function show(n) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, total - 1));
+    slides[current].classList.add('active');
+    progress.style.width = ((current + 1) / total * 100) + '%';
+  }
+
+  show(0);
+
+  document.getElementById('btn-next').addEventListener('click', function() { show(current + 1); });
+  document.getElementById('btn-prev').addEventListener('click', function() { show(current - 1); });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); show(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(current - 1); }
+  });
+
+  // Scale stage to fill viewport
+  function scale() {
+    var sc = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + sc + ')';
+  }
+  scale();
+  window.addEventListener('resize', scale);
+})();
+</script>
+</body>
+</html>
